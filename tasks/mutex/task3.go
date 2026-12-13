@@ -31,7 +31,6 @@ func main() {
 
 	bus.Subscribe(func(msg string) {
 		fmt.Println("Получено:", msg)
-		// Обработчик пытается подписать новый коллбэк прямо во время обработки события
 		bus.Subscribe(func(m string) {
 			fmt.Println("Вложенный обработчик:", m)
 		})
